@@ -1,0 +1,16 @@
+name: ct150-selftest
+on: [push, workflow_dispatch]
+jobs:
+  host-job:
+    runs-on: [self-hosted, linux]
+    steps:
+      - name: system
+        run: uname -a; docker info --format '{{.ServerVersion}}'
+      - name: docker-hello
+        run: docker run --rm hello-world | head -2
+  container-job:
+    runs-on: [self-hosted, linux]
+    container: alpine:latest
+    steps:
+      - name: containerized
+        run: echo containerized OK; uname -a
